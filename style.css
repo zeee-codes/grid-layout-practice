@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #1b1b1d;
+    color: #1a1a1a;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.grid {
+    max-width: 1200px;
+    height: calc(100vh - 32px);
+    margin: 0 auto;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1.1fr 1.6fr 0.9fr;
+    grid-template-areas:
+        "progress views users team"
+        "progress hero hero team"
+        "agency font future cubo";
+}
+
+.card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.progress { grid-area: progress; background: linear-gradient(160deg, #fce3e7, #f8d2d9); }
+.views { grid-area: views; background: #fbf7f8; }
+.users { grid-area: users; background: #fbf7f8; }
+.team { grid-area: team; background: #fbf7f8; }
+.agency { grid-area: agency; background: #1f1f1f; color: #fff; }
+.hero { grid-area: hero; background: radial-gradient(circle at 30% 30%, #f7d7dc, #f4c1cb 60%, #f9e6ea 100%); }
+.font { grid-area: font; background: #fbf7f8; }
+.future { grid-area: future; background: #fbf7f8; display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.cubo { grid-area: cubo; background: #fbf7f8; text-align: center; }
+
+h3 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.small {
+    font-size: 12px;
+    color: #6d6d6d;
+}
+
+.big {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.num {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dots {
+    background: rgba(255, 255, 255, 0.6);
+    color: #4d4d4d;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.ring {
+    width: 160px;
+    height: 160px;
+    display: block;
+    margin: 16px auto 10px;
+}
+
+.btn {
+    margin-top: 12px;
+    background: #f7f1f2;
+    border: 1px solid #f0c8d0;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+.trend {
+    height: 28px;
+    margin-top: 12px;
+}
+
+.avatars {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.avatars img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    background: #e9e9e9;
+}
+
+.avatars img + img { margin-left: -8px; }
+
+.avatars .more,
+.avatars .add {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: -8px;
+}
+
+.avatars .more { background: #1a1a1a; color: #fff; }
+.avatars .add { background: #ff6b85; color: #fff; }
+
+.avatars.small img { width: 28px; height: 28px; border-color: #1f1f1f; }
+.avatars.small .add { width: 28px; height: 28px; }
+
+.line {
+    height: 1px;
+    background: #e8e1e2;
+    margin: 14px 0 10px;
+}
+
+.pill {
+    background: #fff;
+    border: 1px solid #f3c1cb;
+    color: #ff5a78;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.pill span { color: #6d6d6d; font-size: 11px; }
+
+.icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #f6cdd4;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.agency-imgs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.agency-imgs img {
+    width: 100%;
+    height: 88px;
+    border-radius: 16px;
+    object-fit: cover;
+    background: #2b2b2b;
+}
+
+.hero-rect {
+    width: 220px;
+    height: 220px;
+    background: #f3b7c5;
+    border-radius: 18px;
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+.hero-circle {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: #f6c7d1;
+    position: absolute;
+    left: 50%;
+    bottom: -30px;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.hero-img {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 280px;
+    object-fit: contain;
+    z-index: 2;
+}
+
+.mini {
+    position: absolute;
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px;
+    font-size: 11px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+    z-index: 3;
+}
+
+.mini img { width: 100%; height: auto; display: block; }
+
+.growth { top: 70px; left: 30px; width: 150px; background: transparent; box-shadow: none; padding: 0; }
+.plays { bottom: 40px; left: 28px; display: flex; gap: 10px; align-items: center; }
+.age { top: 60px; right: 36px; width: 170px; }
+.rate { bottom: 36px; right: 36px; display: flex; gap: 10px; align-items: center; }
+
+.play {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffd4db;
+    color: #ff5a78;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+.mini-title { font-weight: 600; margin-bottom: 6px; }
+.mini-num { font-weight: 700; }
+.up { color: #1aa06f; font-size: 11px; font-weight: 700; }
+
+.bars {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    height: 44px;
+    margin: 6px 0 4px;
+}
+
+.bars span {
+    width: 8px;
+    background: #111;
+    border-radius: 4px;
+}
+
+.axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    color: #9c9c9c;
+}
+
+.heart { width: 22px; height: 22px; }
+
+.aa {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: #f6cdd4;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.swatches { display: flex; gap: 8px; margin: 14px 0 6px; }
+.swatches span { width: 28px; height: 28px; border-radius: 8px; }
+.s1 { background: #2a2a2a; }
+.s2 { background: #bdbdbd; }
+.s3 { background: #ff7b91; }
+.s4 { background: #f8c9d2; }
+
+.link {
+    background: none;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dark-btn {
+    margin-top: 10px;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.obj {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 22px;
+    background: #2a2a2a;
+}
+
+.logo {
+    position: relative;
+    width: 60px;
+    height: 36px;
+    margin: 0 auto 10px;
+}
+
+.logo span {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #1a1a1a;
+    border-radius: 50%;
+    top: 4px;
+}
+
+.logo span:nth-child(1) { left: 0; }
+.logo span:nth-child(2) { left: 16px; }
+.logo span:nth-child(3) { left: 32px; }
+
+.pink-btn {
+    margin-top: 10px;
+    background: #f6cdd4;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    body { overflow: auto; }
+
+    .grid {
+        height: auto;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "progress views"
+            "progress users"
+            "hero hero"
+            "team team"
+            "agency font"
+            "future cubo";
+    }
+
+    .hero { min-height: 320px; }
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "progress"
+            "views"
+            "users"
+            "team"
+            "hero"
+            "agency"
+            "font"
+            "future"
+            "cubo";
+    }
+
+    .hero { padding-bottom: 24px; }
+    .hero-img { position: relative; left: auto; bottom: auto; transform: none; margin: 0 auto; }
+    .mini { position: static; margin-top: 10px; }
+}
+
+
